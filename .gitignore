@@ -1,0 +1,26 @@
+# Project data and generated artifacts
+data/
+artifacts/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Python caches and build output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Credentials and local environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json

@@ -1,0 +1,9 @@
+first,second,condition,delta_pp,low_pp,high_pp
+augmented,bpe1024,clean,-0.682,-1.071,-0.292
+augmented,bpe1024,swap,5.411,4.535,6.374
+bpe1024,bpe256,clean,2.695,1.894,3.496
+bpe1024,bpe256,swap,0.574,-0.465,1.645
+bpe1024,word,clean,0.563,-0.076,1.201
+bpe1024,word,swap,0.184,-0.801,1.18
+bpe1024,trigram,clean,0.887,0.151,1.634
+bpe1024,trigram,swap,-5.552,-6.656,-4.491

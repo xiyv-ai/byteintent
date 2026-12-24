@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "byteintent"
+version = "0.1.0"
+description = "A paired study of tokenization and typo robustness on BANKING77"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "regex>=2024.11.6",
+    "threadpoolctl>=3.5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "matplotlib>=3.8",
+]
+
+[tool.setuptools]
+packages = ["byteintent"]
