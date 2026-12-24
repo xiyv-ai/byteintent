@@ -17,10 +17,12 @@ def export(directory=Path("artifacts")):
                 shared = meta
             if meta != shared or meta["bpe"]["special_tokens"]:
                 raise ValueError("Expected identical byte BPE and labels without reserved tokens")
-            models.append({
-                key: base64.b64encode(bundle[key].astype("<f4").tobytes()).decode("ascii")
-                for key in ("idf", "encoder", "offset", "head", "bias")
-            })
+            models.append(
+                {
+                    key: base64.b64encode(bundle[key].astype("<f4").tobytes()).decode("ascii")
+                    for key in ("idf", "encoder", "offset", "head", "bias")
+                }
+            )
     payload = json.dumps(dict(shared, models=models), separators=(",", ":")).replace("<", r"\u003c")
     page = directory / "byteintent.html"
     page.write_text(HTML.replace("__CHECKPOINTS__", payload), encoding="utf-8")

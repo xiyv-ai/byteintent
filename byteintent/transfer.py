@@ -23,7 +23,7 @@ def edit(text, operation):
     key = hashlib.sha256(("transfer/" + text).encode()).digest()[:8]
     i = choices[int.from_bytes(key, "big") % len(choices)]
     copies = 0 if operation == "delete" else 2
-    return text[:i] + text[i] * copies + text[i + 1:]
+    return text[:i] + text[i] * copies + text[i + 1 :]
 
 
 def run(root="data", reports="reports", output="artifacts"):
@@ -50,12 +50,20 @@ def run(root="data", reports="reports", output="artifacts"):
     for i, op in enumerate(ops):
         a, b = (arm[:, i] for arm in correct)
         diff, lo, hi = paired_delta(b, a)
-        rows.append(dict(edit=op, baseline=round(a.mean(), 7), augmented=round(b.mean(), 7),
-                         delta_pp=round(diff * 100, 3), low_pp=round(lo * 100, 3),
-                         high_pp=round(hi * 100, 3)))
+        rows.append(
+            dict(
+                edit=op,
+                baseline=round(a.mean(), 7),
+                augmented=round(b.mean(), 7),
+                delta_pp=round(diff * 100, 3),
+                low_pp=round(lo * 100, 3),
+                high_pp=round(hi * 100, 3),
+            )
+        )
     Path(output).mkdir(parents=True, exist_ok=True)
     Path(reports).mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(Path(output) / "transfer_correct.npz",
-                        baseline=correct[0], augmented=correct[1])
+    np.savez_compressed(
+        Path(output) / "transfer_correct.npz", baseline=correct[0], augmented=correct[1]
+    )
     write_rows(Path(reports) / "transfer.csv", rows)
     print(rows)

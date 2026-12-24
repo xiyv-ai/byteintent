@@ -75,8 +75,16 @@ def _loss_and_grad(params, x, y, reg):
 
 
 def train(
-    x, y, *, hidden: int, seed: int, epochs: int = 25, batch_size: int = 128,
-    lr: float = 0.1, reg: float = 1e-4, alternate=None,
+    x,
+    y,
+    *,
+    hidden: int,
+    seed: int,
+    epochs: int = 25,
+    batch_size: int = 128,
+    lr: float = 0.1,
+    reg: float = 1e-4,
+    alternate=None,
 ) -> dict[str, np.ndarray]:
     """Fit with momentum SGD and cosine learning-rate decay to 10% of lr.
 

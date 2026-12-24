@@ -11,8 +11,10 @@ def baseline_encoder(texts, kind, limit):
     if kind == "word":
         split = re.compile(r"\w+").findall
     elif kind == "trigram":
+
         def split(s):
-            return (s[i:i + 3] for i in range(len(s) - 2))
+            return (s[i : i + 3] for i in range(len(s) - 2))
+
     else:
         raise ValueError(kind)
     counts = Counter(token for text in texts for token in split(text))

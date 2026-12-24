@@ -9,7 +9,9 @@ from urllib.request import urlopen
 import numpy as np
 
 REVISION = "57ec275d8078af65b7731c2a98be812d844a6d6b"
-BASE = f"https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/{REVISION}/banking_data"
+BASE = (
+    f"https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/{REVISION}/banking_data"
+)
 HASHES = {
     "train": "b06e26ac675513959a63135f11b94ea7786ed02da65db93a5650d8838cbc664b",
     "test": "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d",
@@ -52,11 +54,12 @@ def prepare(train_rows, test_rows):
 def transpose(text):
     """Swap one unequal adjacent pair of ASCII letters, if available."""
     choices = [
-        i for i, (a, b) in enumerate(zip(text, text[1:]))
+        i
+        for i, (a, b) in enumerate(zip(text, text[1:]))
         if a != b and a.isascii() and b.isascii() and a.isalpha() and b.isalpha()
     ]
     if not choices:
         return text
     key = hashlib.sha256(text.encode()).digest()[:8]
     i = choices[int.from_bytes(key, "big") % len(choices)]
-    return text[:i] + text[i + 1] + text[i] + text[i + 2:]
+    return text[:i] + text[i + 1] + text[i] + text[i + 2 :]

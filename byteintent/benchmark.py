@@ -19,7 +19,7 @@ PROBES = {"softmax": (0, 0.6), "mlp": (128, 0.16)}
 
 def measure(y, predicted, noisy, classes):
     def macro_f1(pred):
-        cm = np.bincount(y * classes + pred, minlength=classes ** 2).reshape(classes, classes)
+        cm = np.bincount(y * classes + pred, minlength=classes**2).reshape(classes, classes)
         totals = cm.sum(axis=0) + cm.sum(axis=1)
         return np.mean(2 * cm.diagonal() / np.maximum(1, totals))
 
@@ -71,12 +71,19 @@ def sweep(train_texts, labels, test, gold, names, output, reports):
         def record(model, seed, pred):
             clean, swap = np.split(pred, 2)
             scores = measure(gold, clean, swap, len(names))
-            row = dict(view=name, width=width, model=model, seed=seed,
-                       tokens=round(tokens / len(test), 3))
+            row = dict(
+                view=name, width=width, model=model, seed=seed, tokens=round(tokens / len(test), 3)
+            )
             row.update({k: round(float(v), 7) for k, v in scores.items()})
             all_rows.append(row)
             predictions[f"{name}_{model}_{seed}"] = np.stack((clean, swap))
-            print(name, model, seed, f"{scores['clean_acc']:.2%} / {scores['swap_acc']:.2%}", flush=True)
+            print(
+                name,
+                model,
+                seed,
+                f"{scores['clean_acc']:.2%} / {scores['swap_acc']:.2%}",
+                flush=True,
+            )
 
         record("knn", "fixed", knn_predict(x, labels, xt))
         for model, (hidden, lr) in PROBES.items():

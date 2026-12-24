@@ -18,7 +18,19 @@ dependencies = [
 dev = [
     "pytest>=8",
     "matplotlib>=3.8",
+    "black==24.10.0",
 ]
+
+[project.urls]
+Repository = "https://github.com/xiyv-ai/byteintent"
+Issues = "https://github.com/xiyv-ai/byteintent/issues"
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 
 [tool.setuptools]
 packages = ["byteintent"]

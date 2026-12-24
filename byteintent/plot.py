@@ -46,8 +46,9 @@ def read_means(path: Path) -> dict[tuple[str, str], tuple[float, float]]:
     empty = [f"{model}/{view}" for (model, view), (a, b) in buckets.items() if not a or not b]
     if empty:
         raise ValueError("No observations for: " + ", ".join(empty))
-    return {key: (float(np.mean(clean)), float(np.mean(swap)))
-            for key, (clean, swap) in buckets.items()}
+    return {
+        key: (float(np.mean(clean)), float(np.mean(swap))) for key, (clean, swap) in buckets.items()
+    }
 
 
 def make_plot(source: Path, destination: Path) -> None:
@@ -57,11 +58,15 @@ def make_plot(source: Path, destination: Path) -> None:
     clean, swap = zip(*(means[m, v] for m in MODELS for v in VIEWS))
 
     fig, ax = plt.subplots(figsize=(10, 7))
-    fig.subplots_adjust(left=.24, right=.82, top=.81, bottom=.08)
-    fig.text(.035, .925, "Intent classification accuracy", size=19, weight="bold", color="#18232B")
-    fig.text(.035, .87, "Mean accuracy across runs by model and text view", size=11, color="#52616B")
-    ax.set(xlim=(.35, .95), ylim=(ys[-1] + .65, -.65))
-    ticks = np.arange(.4, .91, .1)
+    fig.subplots_adjust(left=0.24, right=0.82, top=0.81, bottom=0.08)
+    fig.text(
+        0.035, 0.925, "Intent classification accuracy", size=19, weight="bold", color="#18232B"
+    )
+    fig.text(
+        0.035, 0.87, "Mean accuracy across runs by model and text view", size=11, color="#52616B"
+    )
+    ax.set(xlim=(0.35, 0.95), ylim=(ys[-1] + 0.65, -0.65))
+    ticks = np.arange(0.4, 0.91, 0.1)
     ax.set_xticks(ticks, [f"{v:.0%}" for v in ticks])
     ax.set_yticks(ys, VIEWS * len(MODELS))
     ax.grid(axis="x", color="#E0E7EA")
@@ -72,27 +77,67 @@ def make_plot(source: Path, destination: Path) -> None:
     trans = ax.get_yaxis_transform()
     for i, model in enumerate(("kNN", "Softmax", "MLP")):
         center = i * stride + (len(VIEWS) - 1) / 2
-        ax.text(-.35, center, model, transform=trans, va="center",
-                size=11, weight="bold", color="#273947")
+        ax.text(
+            -0.35,
+            center,
+            model,
+            transform=trans,
+            va="center",
+            size=11,
+            weight="bold",
+            color="#273947",
+        )
         if i:
-            ax.axhline(i * stride - 1, xmin=-.35, xmax=1.25,
-                       color="#D9E0E4", lw=1, clip_on=False)
+            ax.axhline(i * stride - 1, xmin=-0.35, xmax=1.25, color="#D9E0E4", lw=1, clip_on=False)
 
     ax.hlines(ys, swap, clean, color="#AAB8BF", lw=2)
     # A smaller diamond keeps both markers visible when the scores coincide.
     for key, values, x, marker, area in (
-        ("clean", clean, 1.045, "o", 105), ("swap", swap, 1.19, "D", 34)
+        ("clean", clean, 1.045, "o", 105),
+        ("swap", swap, 1.19, "D", 34),
     ):
         color = COLORS[key]
-        ax.scatter(values, ys, s=area, marker=marker, color=color, edgecolor="white",
-                   linewidth=.8, zorder=3, label=key.title())
-        ax.text(x, 1.025, key.upper(), transform=ax.transAxes, ha="center",
-                size=10, weight="bold", color=color)
+        ax.scatter(
+            values,
+            ys,
+            s=area,
+            marker=marker,
+            color=color,
+            edgecolor="white",
+            linewidth=0.8,
+            zorder=3,
+            label=key.title(),
+        )
+        ax.text(
+            x,
+            1.025,
+            key.upper(),
+            transform=ax.transAxes,
+            ha="center",
+            size=10,
+            weight="bold",
+            color=color,
+        )
         for y, value in zip(ys, values):
-            ax.text(x, y, f"{value:.1%}", transform=trans, ha="center",
-                    va="center", size=11, color="#26343C")
-    fig.legend(frameon=False, ncol=2, loc="upper right", bbox_to_anchor=(.98, .97),
-               fontsize=11, handletextpad=.25, columnspacing=1)
+            ax.text(
+                x,
+                y,
+                f"{value:.1%}",
+                transform=trans,
+                ha="center",
+                va="center",
+                size=11,
+                color="#26343C",
+            )
+    fig.legend(
+        frameon=False,
+        ncol=2,
+        loc="upper right",
+        bbox_to_anchor=(0.98, 0.97),
+        fontsize=11,
+        handletextpad=0.25,
+        columnspacing=1,
+    )
     destination.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(destination, dpi=220, bbox_inches="tight")
     plt.close(fig)

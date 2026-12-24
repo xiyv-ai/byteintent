@@ -16,8 +16,9 @@ def audit(output=Path("artifacts"), reports=Path("reports")):
 
     def check(row, metrics, atol=0.000000051):
         for key, value in metrics.items():
-            np.testing.assert_allclose(float(row[key]), value, rtol=0, atol=atol,
-                                       err_msg=f"{key} in {row}")
+            np.testing.assert_allclose(
+                float(row[key]), value, rtol=0, atol=atol, err_msg=f"{key} in {row}"
+            )
 
     def interval(row, a, b):
         delta = np.array(paired_delta(a, b)) * 100

@@ -45,12 +45,18 @@ class BPE:
             raise ValueError("Special tokens must be unique")
         self._reserved = {t: 256 + i for i, t in enumerate(self.special_tokens)}
         ordered = sorted(self.special_tokens, key=len, reverse=True)
-        self._splitter = re.compile("(" + "|".join(map(re.escape, ordered)) + ")") if ordered else None
+        self._splitter = (
+            re.compile("(" + "|".join(map(re.escape, ordered)) + ")") if ordered else None
+        )
         vocab = list(_BYTES) + [t.encode("utf-8") for t in self.special_tokens]
         self._ranks: dict[Pair, int] = {}
         for a, b in merges:
             for part in (a, b):
-                if type(part) is not int or not 0 <= part < len(vocab) or 256 <= part < 256 + len(ordered):
+                if (
+                    type(part) is not int
+                    or not 0 <= part < len(vocab)
+                    or 256 <= part < 256 + len(ordered)
+                ):
                     raise ValueError("Merge references an invalid, reserved or future token")
             if (a, b) in self._ranks:
                 raise ValueError("Duplicate merge rule")
@@ -147,7 +153,10 @@ class BPE:
         return type(self)(self.special_tokens, self.merges[:n_merges])
 
     def to_dict(self) -> dict:
-        return {"special_tokens": list(self.special_tokens), "merges": [list(p) for p in self.merges]}
+        return {
+            "special_tokens": list(self.special_tokens),
+            "merges": [list(p) for p in self.merges],
+        }
 
     @classmethod
     def from_dict(cls, obj: dict) -> BPE:

@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite ByteIntent and the BANKING77 dataset paper when using these results."
+title: "ByteIntent: Byte-level BPE and typo robustness on BANKING77"
+authors:
+  - name: "xiyv-ai"
+version: "0.1.0"
+repository-code: "https://github.com/xiyv-ai/byteintent"
+type: software

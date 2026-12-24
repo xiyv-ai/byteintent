@@ -22,7 +22,9 @@ def main():
     args = parser.parse_args()
     try:
         if args.command == "predict":
-            print(json.dumps(predict(args.model, args.text, args.top), indent=2, ensure_ascii=False))
+            print(
+                json.dumps(predict(args.model, args.text, args.top), indent=2, ensure_ascii=False)
+            )
             return
         for script in (benchmark, ablation, transfer):
             if args.command in (script.__name__.split(".")[-1], "all"):

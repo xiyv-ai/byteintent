@@ -53,12 +53,23 @@ def run(root="data", output="artifacts", reports="reports"):
     predictions["augmented"] = np.stack(augmented)
     write_rows(reports / "augmented.csv", results)
     comparisons = []
-    for a, b in [("augmented", "bpe1024"), ("bpe1024", "bpe256"),
-                 ("bpe1024", "word"), ("bpe1024", "trigram")]:
+    for a, b in [
+        ("augmented", "bpe1024"),
+        ("bpe1024", "bpe256"),
+        ("bpe1024", "word"),
+        ("bpe1024", "trigram"),
+    ]:
         for i, condition in enumerate(("clean", "swap")):
             values = paired_delta(predictions[a][:, i] == gold, predictions[b][:, i] == gold)
-            comparisons.append(dict(first=a, second=b, condition=condition,
-                                    **dict(zip(("delta_pp", "low_pp", "high_pp"),
-                                               (round(v * 100, 3) for v in values)))))
+            comparisons.append(
+                dict(
+                    first=a,
+                    second=b,
+                    condition=condition,
+                    **dict(
+                        zip(("delta_pp", "low_pp", "high_pp"), (round(v * 100, 3) for v in values))
+                    ),
+                )
+            )
     write_rows(reports / "paired.csv", comparisons)
     np.savez_compressed(output / "augmented_predictions.npz", predicted=predictions["augmented"])
